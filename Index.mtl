@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .heart {
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-card:nth-child(1) { animation-delay: 0.3s; }
+        .message-card:nth-child(2) { animation-delay: 0.6s; }
+        .message-card:nth-child(3) { animation-delay: 0.9s; }
+        .message-card:nth-child(4) { animation-delay: 1.2s; }
+
+        .message-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffd1dc;
+            text-align: center;
+        }
+
+        .message-card p {
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .love-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .reason {
+            background: rgba(255, 192, 203, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .reason:hover {
+            transform: translateY(-5px);
+        }
+
+        .reason-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .final-message {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            animation: fadeInUp 1s ease-out 1.5s forwards;
+            opacity: 0;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #ffd1dc;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .message-card {
+                padding: 1.5rem;
+            }
+            
+            .love-reasons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="floating-hearts"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="heart">💕</div>
+            <h1 class="title">For My Love</h1>
+            <p class="subtitle">A message from my heart to yours</p>
+        </header>
+        
+        <div class="content">
+            <div class="message-card">
+                <h2>You Are My Everything</h2>
+                <p>From the moment you walked into my life, everything changed. You brought light to my darkest days and filled my world with colors I never knew existed. Your smile is my favorite sight, and your laugh is the melody that plays in my heart every day.</p>
+            </div>
+            
+            <div class="message-card">
+                <h2>Why I Love You</h2>
+                <div class="love-reasons">
+                    <div class="reason">
+                        <div class="reason-icon">🌟</div>
+                        <p>Your beautiful soul shines brighter than any star</p>
+                    </div>
+                    <div class="reason">
+                        <div class="reason-icon">💫</div>
+                        <p>The way you make me laugh even on tough days</p>
+                    </div>
+                    <div class="reason">
+                        <div class="reason-icon">🌹</div>
+                        <p>Your kindness and compassion inspire me daily</p>
+                    </div>
+                    <div class="reason">
+                        <div class="reason-icon">✨</div>
+                        <p>How you believe in me when I don't believe in myself</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message-card">
+                <h2>My Promise to You</h2>
+                <p>I promise to love you through every season of life. I promise to support your dreams, celebrate your victories, and stand by you through challenges. I promise to choose you, every single day, for as long as my heart beats. You are my forever, my always, my everything.</p>
+            </div>
+            
+            <div class="message-card">
+                <h2>Our Future Together</h2>
+                <p>When I think about the future, I can't imagine it without you. I dream of lazy Sunday mornings together, adventures around the world, building a home filled with love and laughter. Every dream I have includes you, because you are my dream come true.</p>
+            </div>
+        </div>
+        
+        <div class="final-message">
+            <p style="font-size: 1.3rem; margin-bottom: 1rem;">I love you more than words can express, more than the stars in the sky, more than all the grains of sand on every beach.</p>
+            <p style="font-size: 1.1rem;">You are my heart, my soul, my everything.</p>
+            <div class="signature">Forever yours ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating stars
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heartsContainer = document.querySelector('.floating-hearts');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Initialize
+        createStars();
+        
+        // Create floating hearts periodically
+        setInterval(createFloatingHeart, 2000);
+        
+        // Add smooth scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effect to cards
+            document.querySelectorAll('.message-card, .reason').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
